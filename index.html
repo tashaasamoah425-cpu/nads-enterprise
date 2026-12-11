@@ -391,7 +391,7 @@ async function saveProduct() {
   const price = Number(document.getElementById("productPrice").value);
   const category = document.getElementById("productCategory").value.trim();
   const in_stock = document.getElementById("productStock").checked;
-  const file = document.getElementById("productmage").files[0];
+  const file = document.getElementById("productimage").files[0];
 
   if(!name || !Number.isFinite(price) || price < 0) {
     message.textContent = "Please enter a product name and a valid price.";
