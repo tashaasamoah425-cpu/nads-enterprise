@@ -86,10 +86,15 @@ footer{text-align:center;padding:30px;background:#EBD5DF;margin-top:50px}
       <h2>Admin Login</h2>
       <p class="small">This area is for authorised store administrators.</p>
       <label>Email</label>
-      <input id="email" type="email" placeholder="Your admin email">
-      <label>Password</label>
-      <input id="password" type="password" placeholder="Your password">
-      <button onclick="login()">Log In</button>
+      <form id="adminLoginForm" onsubmit="event.preventDefault(); login();">
+  <label>Email</label>
+  <input id="email" type="email" placeholder="Your admin email" required>
+
+  <label>Password</label>
+  <input id="password" type="password" placeholder="Your password" required>
+
+  <button type="submit">Log In</button>
+</form>
       <p id="loginMessage"></p>
     </div>
 
