@@ -391,7 +391,7 @@ async function saveProduct() {
   const price = Number(document.getElementById("productPrice").value);
   const category = document.getElementById("productCategory").value.trim();
   const in_stock = document.getElementById("productStock").checked;
-  const file = document.getElementById("productImage").files[0];
+  const file = document.getElementById("productmage").files[0];
 
   if(!name || !Number.isFinite(price) || price < 0) {
     message.textContent = "Please enter a product name and a valid price.";
@@ -410,7 +410,7 @@ async function saveProduct() {
     const filePath = Date.now() + "-" + Math.random().toString(36).slice(2) + "." + extension;
 
     const {error:uploadError} = await db.storage
-      .from("product-images")
+      .from("product-image")
       .upload(filePath,file,{upsert:true});
 
     if(uploadError) {
@@ -418,7 +418,7 @@ async function saveProduct() {
       return;
     }
 
-    const {data:urlData} = db.storage.from("product-images").getPublicUrl(filePath);
+    const {data:urlData} = db.storage.from("product-image").getPublicUrl(filePath);
     image_url = urlData.publicUrl;
   }
 
