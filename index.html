@@ -413,7 +413,7 @@ async function saveProduct() {
 
       const {error: uploadError} = await db.storage
         .from("product-image")
-        .upload(filePath, file, {upsert: true});
+        .upload(filePath, file, {upsert: false});
 
       if (uploadError) throw uploadError;
 
